@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Estudia con método</title>
-<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="estilo.css?v=portada-indice">
 <script>
 'use strict';
 
@@ -976,6 +976,13 @@ function componer(p, interactivo = true) {
     subtitulo.textContent = 'Descubre tus hábitos y elige qué mejorar';
     const ruta = elemento('p', 'Organiza · Practica · Comprueba');
     ruta.className = 'ruta-portada';
+    const tatuaje = document.createElement('img');
+    tatuaje.className = 'tatuaje-portada';
+    tatuaje.src = 'recursos/robe-transparente.webp';
+    tatuaje.alt = 'Tatuaje de Robe';
+    tatuaje.width = 560;
+    tatuaje.height = 469;
+    hoja.append(tatuaje);
     cabecera.prepend(ruta);
     cabecera.append(subtitulo);
   }

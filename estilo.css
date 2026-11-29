@@ -981,3 +981,34 @@ body.contraste .nivel-semaforo { background: var(--fondo); color: var(--tinta); 
   #papel-resultado .informe-habitos p { text-align: justify; hyphens: auto; }
   #papel-resultado .informe-habitos > header > p:first-child { text-align: left; }
 }
+
+.tatuaje-portada { display: none; }
+
+@media screen and (min-width: 900px) {
+  .hoja.portada {
+    gap: 1.1rem;
+    padding-block: 2.5rem 3rem;
+  }
+  .tatuaje-portada {
+    display: block;
+    position: absolute;
+    top: 1.45rem;
+    left: 1.6rem;
+    width: clamp(3.5rem, 5.5vw, 5.25rem);
+    height: auto;
+  }
+  .hoja.portada h1 {
+    font-size: calc(clamp(4rem, 8.3vw, 6.5rem) * var(--escala));
+  }
+  .subtitulo-portada { margin-top: 1.3rem; }
+  .fichas-indice {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto repeat(2, minmax(5.5rem, 1fr));
+  }
+  .fichas-indice .enlace-bloque {
+    display: grid;
+    place-items: center;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+}
