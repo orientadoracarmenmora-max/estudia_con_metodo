@@ -5,8 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Estudia con método</title>
 <link rel="stylesheet" href="estilo.css">
-<script defer src="recursos/paginas.js"></script>
-<script defer src="recursos/cuestionario.js"></script>
 <script>
 'use strict';
 
@@ -112,20 +110,61 @@ function createPhononReader({progress, report}) {
 
 </script>
 
-<style id="phonon-credits-style">.info-access-row{display:inline-flex;align-items:center;gap:.35rem;flex:none;max-width:100%}.info-access-row>.phonon-info-trigger{flex:none;min-width:2.15rem;padding:.3rem;border-radius:50%;aspect-ratio:1}.phonon-info-dialog{max-width:min(34rem,calc(100% - 2rem));max-height:85vh;overflow:auto;color:CanvasText;background:Canvas;border:1px solid currentColor;border-radius:1rem;padding:1.1rem}.phonon-info-dialog::backdrop{background:#0007}</style></head>
 <style>
-#licencias-documento{position:static;display:block;max-width:72rem;margin:2rem auto 0;padding:1rem;line-height:1.5;text-align:start;font-size:.9rem}
-#licencias-documento h3{font-size:1rem;margin:.65rem 0 .35rem}
-#licencias-documento p{margin:.35rem 0}
-.info-access-row>#study-info-open.info-small,.info-access-row>.info-small,.info-access-row>details>summary.info-small,.reading-toolbar>.info-small{
- box-sizing:border-box;width:1.6rem;min-width:1.6rem;height:1.6rem;min-height:1.6rem;padding:0;
- display:inline-grid;place-items:center;flex:none;border-radius:50%;font-size:.95rem;line-height:1;text-decoration:none;margin:0
+.phonon-info-trigger {
+  min-width: 44px;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 1.2rem;
 }
-.info-access-row .info-small>span{width:100%;height:100%;font-size:.95rem}
+.phonon-info-dialog {
+  max-width: min(34rem, calc(100% - 2rem));
+  max-height: 85vh;
+  overflow: auto;
+  color: CanvasText;
+  background: Canvas;
+  border: 1px solid currentColor;
+  border-radius: 1rem;
+  padding: 1.1rem;
+}
+.phonon-info-dialog::backdrop { background: #0007; }
+#licencias-documento { margin-top: 2rem; line-height: 1.5; font-size: .9rem; }
+#licencias-documento p { margin: .35rem 0; }
+#acceso > summary { list-style: none; }
+#acceso > summary::-webkit-details-marker { display: none; }
+.acceso-icono { display: none; }
+@media (max-width: 620px) {
+  .barra {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .barra > button, .barra > details > summary {
+    white-space: normal;
+    line-height: 1.25;
+  }
+  .phonon-info-trigger { grid-area: 1 / 1; justify-self: start; }
+  #acceso { grid-area: 1 / 2; justify-self: end; }
+  #acceso > summary { display: grid; place-items: center; min-width: 44px; }
+  #opciones-voz { grid-column: 1 / -1; justify-self: center; }
+  .acceso-icono { display: block; }
+  .acceso-texto, .texto-flecha { display: none; }
+  .flecha { min-width: 44px; font-size: 1.2rem; }
+}
 </style>
+</head>
 <body>
-<header class="barra"><div class="info-access-row"><button type="button" class="info-small phonon-info-trigger" aria-label="Información" aria-haspopup="dialog" aria-controls="phonon-info-dialog" id="phonon-info-trigger">ⓘ</button><details id="acceso">
-    <summary>Accesibilidad</summary>
+<header class="barra"><button type="button" class="info-small phonon-info-trigger" aria-label="Información" aria-haspopup="dialog" aria-controls="phonon-info-dialog" id="phonon-info-trigger">ⓘ</button>
+  <button id="escuchar">▶ Escuchar</button>
+  <button id="detener" disabled>■ Detener</button>
+  <details id="opciones-voz">
+    <summary>Elegir voz y velocidad</summary>
+    <div class="opciones-voz">
+      <label>Voz en español de España <select id="voz"><option value="">Predeterminada</option></select></label>
+      <label>Velocidad <select id="velocidad"><option value=".75">Lenta</option><option value=".9">Algo más lenta</option><option value="1" selected>Normal</option><option value="1.15">Algo más rápida</option><option value="1.3">Rápida</option></select></label>
+    </div>
+  </details>
+  <details id="acceso">
+    <summary aria-label="Accesibilidad"><span class="acceso-texto">Accesibilidad</span><svg class="acceso-icono" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="4" r="1.5"/><path d="m4 8 8 2 8-2M12 10v5m0 0-4 6m4-6 4 6"/></svg></summary>
     <div class="menu">
       <div class="tamano" role="group" aria-label="Tamaño de letra">
         <button id="reducir" aria-label="Reducir tamaño de letra">A−</button>
@@ -136,17 +175,7 @@ function createPhononReader({progress, report}) {
       <label>Contraste <select id="contraste"><option value="original">Presentación original</option><option value="blanco-negro">Blanco sobre negro</option><option value="negro-blanco">Negro sobre blanco</option></select></label>
       <button id="restablecer">Presentación original</button>
     </div>
-  </details></div>
-  <button id="escuchar">▶ Escuchar</button>
-  <button id="detener" disabled>■ Detener</button>
-  <details id="opciones-voz">
-    <summary>Elegir voz y velocidad</summary>
-    <div class="opciones-voz">
-      <label>Voz en español de España <select id="voz"><option value="">Predeterminada</option></select></label>
-      <label>Velocidad <select id="velocidad"><option value=".75">Lenta</option><option value=".9">Algo más lenta</option><option value="1" selected>Normal</option><option value="1.15">Algo más rápida</option><option value="1.3">Rápida</option></select></label>
-    </div>
   </details>
-  
 </header>
 
 
@@ -154,9 +183,9 @@ function createPhononReader({progress, report}) {
 <main>
   <div id="escenario" class="escenario"></div>
   <nav aria-label="Navegación de la presentación">
-    <button id="anterior">← Anterior</button>
+    <button id="anterior" class="flecha" aria-label="Anterior"><span aria-hidden="true">←</span><span class="texto-flecha"> Anterior</span></button>
     <button id="ir-indice" class="casa" aria-label="Ir al índice" title="Ir al índice"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8M6 9v11h12V9M10 20v-6h4v6"/></svg></button>
-    <button id="siguiente">Siguiente →</button>
+    <button id="siguiente" class="flecha" aria-label="Siguiente"><span class="texto-flecha">Siguiente </span><span aria-hidden="true">→</span></button>
   </nav>
   <footer class="derechos">2026 Carmen Martínez Mora, todos los derechos reservados.</footer>
 </main>
@@ -185,6 +214,8 @@ function createPhononReader({progress, report}) {
 <div id="papel-resultado" aria-hidden="true"></div>
 <noscript>Activa JavaScript para usar la presentación.</noscript>
 <dialog class="phonon-info-dialog" id="phonon-info-dialog" aria-label="Información"><form method="dialog"><button type="submit" autofocus>Cerrar</button></form><section id="licencias-documento" aria-label="Licencias del material"><p>Material didáctico original de Carmen Martínez Mora · <a rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es">CC BY-NC-ND 4.0</a>.</p><section class="phonon-credits" aria-label="Voces y licencias"><p>Voces y licencias: <a href="https://huggingface.co/gradium/phonon-40m-es">Phonon 40M Español</a> de Gradium · versión Q8 · <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.es">CC BY-NC 4.0</a> (uso no comercial). · <a href="https://huggingface.co/gradium/phonon-voices">Catálogo de voces de Gradium</a> · <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>.</p></section></section></dialog><script>document.getElementById("phonon-info-trigger").addEventListener("click",()=>document.getElementById("phonon-info-dialog").showModal());</script>
+<script src="recursos/paginas.js"></script>
+<script src="recursos/cuestionario.js"></script>
 <script>
 'use strict';
 const FUENTE_PIPER = "\nlet model, config, phonemizer;\nconst phonemizerBase = 'https://cdn.jsdelivr.net/npm/@diffusionstudio/piper-wasm@1.0.0/build/';\nconst runtimeBase = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.17.3/dist/';\nconst voiceBase = 'https://huggingface.co/rhasspy/piper-voices/resolve/main/es/es_ES/';\nconst models = {\n  piper: 'sharvard/medium/es_ES-sharvard-medium.onnx'\n};\nlet phrases = [];\n\nasync function fetchModel(url) {\n  let cache;\n  try {\n    cache = await self.caches.open('piper-sharvard-v1');\n    const saved = await cache.match(url);\n    if (saved) return { response: saved, save: async () => {} };\n  } catch (error) {\n    console.warn('Piper: almacenamiento no disponible', error);\n  }\n  const response = await fetch(url);\n  if (!response.ok) throw new Error('Descarga de Piper: ' + response.status);\n  const copy = cache ? response.clone() : null;\n  return {\n    response,\n    async save() {\n      if (!copy) return;\n      try {\n        await cache.put(url, copy);\n      } catch (error) {\n        console.warn('Piper: no se pudo guardar la voz', error);\n      }\n    }\n  };\n}\n\nasync function readVoiceModel(response) {\n  const total = Number(response.headers.get('content-length'));\n  if (!total || !response.body) return response.arrayBuffer();\n  const reader = response.body.getReader();\n  const chunks = [];\n  let loaded = 0;\n  let lastPercent = -1;\n  while (true) {\n    const { done, value } = await reader.read();\n    if (done) break;\n    chunks.push(value);\n    loaded += value.byteLength;\n    const percent = Math.min(99, Math.floor(loaded * 100 / total));\n    if (percent !== lastPercent) {\n      lastPercent = percent;\n      self.postMessage({ percent });\n    }\n  }\n  return new Blob(chunks).arrayBuffer();\n}\n\nlet pending = Promise.resolve();\nself.onmessage = ({ data }) => {\n  pending = pending.then(() => synthesize(data));\n};\n\nasync function synthesize({ text, speed, id, modelKey }) {\n  try {\n    if (!model) {\n      const modelUrl = voiceBase + models[modelKey];\n      importScripts(runtimeBase + 'ort.wasm.min.js',\n        'https://cdn.jsdelivr.net/gh/piper-tts/piper-tts.github.io@main/vendor/phonemize/piper_phonemize.js');\n      ort.env.wasm.wasmPaths = runtimeBase;\n      ort.env.wasm.numThreads = 1;\n      const [voiceFile, settings] = await Promise.all([fetchModel(modelUrl), fetchModel(modelUrl + '.json')]);\n      const [modelBytes, voiceConfig] = await Promise.all([\n        readVoiceModel(voiceFile.response),\n        settings.response.json(),\n        voiceFile.save(),\n        settings.save()\n      ]);\n      self.postMessage({ percent: 100 });\n      config = voiceConfig;\n      model = await ort.InferenceSession.create(modelBytes, { executionProviders: ['wasm'] });\n      phonemizer = await createPiperPhonemize({\n        locateFile: file => phonemizerBase + file,\n        print: line => phrases.push(JSON.parse(line))\n      });\n    }\n    phrases = [];\n    phonemizer.callMain(['--espeak_data', '/espeak-ng-data', '--language', config.espeak.voice,\n      '--input', JSON.stringify([{ text }])]);\n    const ids = phrases.flatMap(phrase => phrase.phoneme_ids);\n    const eos = config.phoneme_id_map['$'][0];\n    const samples = [];\n    const gap = new Float32Array(Math.round(config.audio.sample_rate * 0.18));\n    for (let start = 0; start < ids.length;) {\n      const end = ids.indexOf(eos, start);\n      const sentence = ids.slice(start, end < 0 ? ids.length : end + 1);\n      start += sentence.length;\n      const inputs = {\n        input: new ort.Tensor('int64', BigInt64Array.from(sentence, BigInt), [1, sentence.length]),\n        input_lengths: new ort.Tensor('int64', [BigInt(sentence.length)], [1]),\n        scales: new ort.Tensor('float32', [config.inference.noise_scale, config.inference.length_scale / speed, config.inference.noise_w], [3]),\n      };\n      if (config.num_speakers > 1) inputs.sid = new ort.Tensor('int64', [1n], [1]);\n      const { output } = await model.run(inputs);\n      samples.push(new Float32Array(output.data), gap);\n    }\n    if (!samples.length) throw new Error('Piper no produjo audio.');\n    const pcm = new Float32Array(samples.reduce((length, chunk) => length + chunk.length, 0));\n    let offset = 0;\n    for (const chunk of samples) {\n      pcm.set(chunk, offset);\n      offset += chunk.length;\n    }\n    self.postMessage({ id, pcm, sampleRate: config.audio.sample_rate }, [pcm.buffer]);\n  } catch (error) {\n    self.postMessage({ id, error: String(error) });\n  }\n}\n";
