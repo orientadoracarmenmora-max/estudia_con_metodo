@@ -135,7 +135,7 @@ function createPhononReader({progress, report}) {
 #acceso > summary { list-style: none; }
 #acceso > summary::-webkit-details-marker { display: none; }
 .acceso-icono { display: none; }
-#escenario-tarjeta :is(.escena, .escena-escritura, .dibujo, .adorno) { zoom: .8; }
+#escenario-tarjeta :is(.escena, .escena-escritura, .dibujo) { zoom: .95; }
 .lectura-controles { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
 .lectura-icono { width: 44px; min-width: 44px; padding: 0; border-radius: 50%; }
 #opciones-voz summary { display: flex; align-items: center; }
@@ -180,7 +180,7 @@ function createPhononReader({progress, report}) {
     <button id="detener" class="lectura-icono" type="button" aria-label="Detener" title="Detener" disabled><span aria-hidden="true">■</span></button>
   </div>
   <details id="acceso">
-    <summary aria-label="Accesibilidad"><span class="acceso-texto">Accesibilidad</span><svg class="acceso-icono" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="4" r="1.8"/><path d="m10 7 1 7h6l3 5h2M11 10h5M8 11a5.5 5.5 0 1 0 7 7"/></svg></summary>
+    <summary aria-label="Accesibilidad"><span class="acceso-texto">Accesibilidad</span><svg class="acceso-icono" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><circle cx="12" cy="6.5" r="1" fill="currentColor" stroke="none"/><path d="M7 10h10m-5 0v4m0 0-2.5 4m2.5-4 2.5 4"/></svg></summary>
     <div class="menu">
       <div class="tamano" role="group" aria-label="Tamaño de letra">
         <button id="reducir" aria-label="Reducir tamaño de letra">A−</button>
@@ -490,10 +490,6 @@ function control(etiqueta, accion) {
   boton.addEventListener('click', accion);
   return boton;
 }
-
-const ilustraciones = {
-  1: [['peces', 'Tatuaje de Robe']]
-};
 
 const dibujos = {
   estudiante: ['Persona estudiando en una mesa', 'M8 5.6a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4Z', 'M4 18v-3a3.5 3.5 0 0 1 3.5-3.5H9l2.5 3H15M7 15v3h3l1.5 3M3 17v4m4-3-1 3M11 16h10m-8 0v5m7-5v5', 'M15 14.5h4l1-2h-4l-1 2Zm4.5-3.5V7l-2-2m-1 0h2.7l1.5 2H16z'],
@@ -977,13 +973,6 @@ function componer(p, interactivo = true) {
     ruta.className = 'ruta-portada';
     cabecera.prepend(ruta);
     cabecera.append(subtitulo);
-  }
-  for (const [nombre, descripcion] of ilustraciones[p.numero] || []) {
-    const figura = document.createElement('img');
-    figura.className = 'adorno adorno-' + nombre;
-    figura.src = 'recursos/' + nombre + '.webp';
-    figura.alt = descripcion;
-    hoja.append(figura);
   }
   if (p.numero === 2) hoja.append(escena('progreso', interactivo));
   if (p.numero === 12) hoja.append(escena('jeringa', interactivo));
