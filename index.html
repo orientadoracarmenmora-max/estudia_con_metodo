@@ -132,6 +132,8 @@ function createPhononReader({progress, report}) {
 .phonon-info-dialog::backdrop { background: #0007; }
 #licencias-documento { margin-top: 2rem; line-height: 1.5; font-size: .9rem; }
 #licencias-documento p { margin: .35rem 0; }
+.creditos-cierre { font-size: .9rem; line-height: 1.5; overflow-wrap: anywhere; }
+.creditos-cierre p { margin: 0; }
 #acceso > summary { list-style: none; }
 #acceso > summary::-webkit-details-marker { display: none; }
 .acceso-icono { display: none; }
@@ -217,7 +219,6 @@ function createPhononReader({progress, report}) {
     <button id="ir-indice" class="casa" aria-label="Ir al índice" title="Ir al índice"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8M6 9v11h12V9M10 20v-6h4v6"/></svg></button>
     <button id="siguiente" class="flecha" aria-label="Siguiente"><span class="texto-flecha">Siguiente </span><span aria-hidden="true">→</span></button>
   </nav>
-  <footer class="derechos">2026 Carmen Martínez Mora, todos los derechos reservados.</footer>
 </main>
 <dialog id="tarjeta" aria-labelledby="titulo-tarjeta">
   <div class="acciones">
@@ -226,7 +227,6 @@ function createPhononReader({progress, report}) {
   <div id="escenario-tarjeta" class="escenario"></div>
   <nav class="pie-tarjeta" aria-label="Controles de la tarjeta"><button id="cerrar-tarjeta-abajo" type="button">Cerrar tarjeta ×</button><button id="indice-tarjeta" class="casa" aria-label="Ir al índice" title="Ir al índice"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8M6 9v11h12V9M10 20v-6h4v6"/></svg></button></nav>
   <p id="estado-tarjeta" role="status"></p>
-  <footer class="derechos">2026 Carmen Martínez Mora, todos los derechos reservados.</footer>
 </dialog>
 <dialog id="cuestionario" aria-labelledby="titulo-cuestionario">
   <div class="acciones">
@@ -1123,10 +1123,10 @@ function componer(p, interactivo = true) {
     acceso.className = 'cuestionario-cierre';
     hoja.append(acceso);
   }
-  if (!interactivo) {
-    const pie = elemento('footer', '2026 Carmen Martínez Mora, todos los derechos reservados.');
-    pie.className = 'derechos derechos-impresos';
-    hoja.append(pie);
+  if (p.numero === 41) {
+    const creditos = document.querySelector('#licencias-documento .phonon-credits').cloneNode(true);
+    creditos.classList.add('creditos-cierre');
+    hoja.append(creditos);
   }
   return hoja;
 }
