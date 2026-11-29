@@ -152,9 +152,8 @@ function createPhononReader({progress, report}) {
 @media (max-width: 620px) {
   .barra {
     display: grid;
-    grid-template-columns: auto auto auto;
-    justify-content: center;
-    padding-inline: .2rem;
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+    padding-inline: .35rem;
     column-gap: .25rem;
     align-items: center;
   }
@@ -164,12 +163,13 @@ function createPhononReader({progress, report}) {
   }
   .phonon-info-trigger { grid-area: 1 / 1; justify-self: start; }
   #acceso { grid-area: 1 / 3; justify-self: end; }
-  #acceso > summary { display: grid; place-items: center; min-width: 44px; }
+  #acceso > summary { display: grid; place-items: center; width: 44px; }
   .lectura-controles { grid-area: 1 / 2; justify-content: center; flex-wrap: nowrap; gap: .25rem; }
   .acceso-icono { display: block; }
   .phonon-info-trigger { font-size: 1rem; }
-  #escuchar { min-height: 40px; padding: .25rem .35rem; font-size: .875rem; white-space: nowrap; }
-  .lectura-controles button > span { font-size: .875rem; }
+  #escuchar { min-height: 36px; padding: .2rem .3rem; font-size: .8125rem; white-space: nowrap; }
+  .lectura-icono { width: 40px; min-width: 40px; min-height: 40px; }
+  .lectura-controles button > span { font-size: .8125rem; }
   .casa svg { width: 19px; height: 19px; }
   .acceso-texto, .texto-flecha { display: none; }
   .flecha { min-width: 44px; font-size: 1.05rem; }
