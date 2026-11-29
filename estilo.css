@@ -982,7 +982,20 @@ body.contraste .nivel-semaforo { background: var(--fondo); color: var(--tinta); 
   #papel-resultado .informe-habitos > header > p:first-child { text-align: left; }
 }
 
-.tatuaje-portada { display: none; }
+@media screen {
+  .tatuaje-portada {
+    display: block;
+    position: absolute;
+    top: .9rem;
+    left: 1rem;
+    width: clamp(2.4rem, 10vw, 3rem);
+    height: auto;
+  }
+}
+
+@media print {
+  .tatuaje-portada { display: none; }
+}
 
 @media screen and (min-width: 900px) {
   .hoja.portada {
@@ -990,12 +1003,9 @@ body.contraste .nivel-semaforo { background: var(--fondo); color: var(--tinta); 
     padding-block: 2.5rem 3rem;
   }
   .tatuaje-portada {
-    display: block;
-    position: absolute;
     top: 1.45rem;
     left: 1.6rem;
     width: clamp(3.5rem, 5.5vw, 5.25rem);
-    height: auto;
   }
   .hoja.portada h1 {
     font-size: calc(clamp(4rem, 8.3vw, 6.5rem) * var(--escala));
