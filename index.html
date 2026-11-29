@@ -135,6 +135,7 @@ function createPhononReader({progress, report}) {
 #acceso > summary { list-style: none; }
 #acceso > summary::-webkit-details-marker { display: none; }
 .acceso-icono { display: none; }
+#escenario-tarjeta :is(.escena, .escena-escritura, .dibujo, .adorno) { zoom: .8; }
 .lectura-controles { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
 .lectura-icono { width: 44px; min-width: 44px; padding: 0; border-radius: 50%; }
 #opciones-voz summary { display: flex; align-items: center; }
@@ -161,8 +162,9 @@ function createPhononReader({progress, report}) {
   #acceso { grid-area: 1 / 2; justify-self: end; }
   #acceso > summary { display: grid; place-items: center; min-width: 44px; }
   .lectura-controles { grid-column: 1 / -1; justify-self: center; justify-content: center; }
-  .acceso-icono { display: block; font-size: 1.05rem; }
+  .acceso-icono { display: block; }
   .phonon-info-trigger { font-size: 1rem; }
+  #escuchar { min-height: 40px; padding-block: .25rem; }
   .lectura-controles button > span { font-size: .875rem; }
   .casa svg { width: 19px; height: 19px; }
   .acceso-texto, .texto-flecha { display: none; }
@@ -178,7 +180,7 @@ function createPhononReader({progress, report}) {
     <button id="detener" class="lectura-icono" type="button" aria-label="Detener" title="Detener" disabled><span aria-hidden="true">■</span></button>
   </div>
   <details id="acceso">
-    <summary aria-label="Accesibilidad"><span class="acceso-texto">Accesibilidad</span><span class="acceso-icono" aria-hidden="true">⚙</span></summary>
+    <summary aria-label="Accesibilidad"><span class="acceso-texto">Accesibilidad</span><svg class="acceso-icono" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="4" r="1.8"/><path d="m10 7 1 7h6l3 5h2M11 10h5M8 11a5.5 5.5 0 1 0 7 7"/></svg></summary>
     <div class="menu">
       <div class="tamano" role="group" aria-label="Tamaño de letra">
         <button id="reducir" aria-label="Reducir tamaño de letra">A−</button>
@@ -212,11 +214,10 @@ function createPhononReader({progress, report}) {
 </main>
 <dialog id="tarjeta" aria-labelledby="titulo-tarjeta">
   <div class="acciones">
-    <h2 id="titulo-tarjeta"></h2>
-    <button id="cerrar">Cerrar ×</button>
+    <h2 id="titulo-tarjeta" tabindex="-1" autofocus></h2>
   </div>
   <div id="escenario-tarjeta" class="escenario"></div>
-  <nav class="pie-tarjeta" aria-label="Controles de la tarjeta"><button id="indice-tarjeta" class="casa" aria-label="Ir al índice" title="Ir al índice"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8M6 9v11h12V9M10 20v-6h4v6"/></svg></button></nav>
+  <nav class="pie-tarjeta" aria-label="Controles de la tarjeta"><button id="cerrar-tarjeta-abajo" type="button">Cerrar tarjeta ×</button><button id="indice-tarjeta" class="casa" aria-label="Ir al índice" title="Ir al índice"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8M6 9v11h12V9M10 20v-6h4v6"/></svg></button></nav>
   <p id="estado-tarjeta" role="status"></p>
   <footer class="derechos">2026 Carmen Martínez Mora, todos los derechos reservados.</footer>
 </dialog>
@@ -1173,7 +1174,7 @@ function mostrar(numero, origen) {
       dialogo.prepend(barra);
       dialogo.showModal();
     }
-    $('cerrar').focus();
+    $('titulo-tarjeta').focus({preventScroll: true});
   } else if (dialogo.open) {
     tarjeta = null;
     dialogo.close();
@@ -1285,7 +1286,7 @@ $('indice-tarjeta').onclick = () => ir(indice.numero);
 $('indice-cuestionario').onclick = () => { cerrarCuestionario(); ir(indice.numero); };
 $('anterior').onclick = () => avanzar(-1);
 $('siguiente').onclick = () => avanzar(1);
-$('cerrar').onclick = cerrarTarjeta;
+$('cerrar-tarjeta-abajo').onclick = cerrarTarjeta;
 dialogo.addEventListener('cancel', e => { e.preventDefault(); cerrarTarjeta(); });
 $('escuchar').onclick = () => hablar(tarjeta || pagina);
 $('pausar').onclick = () => mostrarPausa(lector.alternarPausa());
