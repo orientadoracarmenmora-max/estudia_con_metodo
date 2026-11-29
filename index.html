@@ -132,8 +132,6 @@ function createPhononReader({progress, report}) {
 .phonon-info-dialog::backdrop { background: #0007; }
 #licencias-documento { margin-top: 2rem; line-height: 1.5; font-size: .9rem; }
 #licencias-documento p { margin: .35rem 0; }
-.creditos-cierre { font-size: .9rem; line-height: 1.5; overflow-wrap: anywhere; }
-.creditos-cierre p { margin: 0; }
 #acceso > summary { list-style: none; }
 #acceso > summary::-webkit-details-marker { display: none; }
 .acceso-icono { display: none; }
@@ -1114,7 +1112,7 @@ function componer(p, interactivo = true) {
     hoja.append(fichas);
   }
   if (p.numero === 41) {
-    const firma = elemento('p', 'Orientadora Carmen Mora');
+    const firma = elemento('p', '#orientadoracarmenmora');
     firma.className = 'firma';
     hoja.append(firma);
   }
@@ -1122,11 +1120,6 @@ function componer(p, interactivo = true) {
     const acceso = control('Cuestionario de estudio', evento => abrirCuestionario(evento.currentTarget));
     acceso.className = 'cuestionario-cierre';
     hoja.append(acceso);
-  }
-  if (p.numero === 41) {
-    const creditos = document.querySelector('#licencias-documento .phonon-credits').cloneNode(true);
-    creditos.classList.add('creditos-cierre');
-    hoja.append(creditos);
   }
   return hoja;
 }
